@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>J.A.R.V.I.S. Mobile AI</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#faf9f5">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:#0a2a5e;
+color:#d9f7ff;
+font-family:Arial,sans-serif;
+}
+
+header{
+height:74px;
+border-bottom:1px solid #12334a;
+display:flex;
+align-items:center;
+padding:0 10px;
+gap:6px;
+}
+
+.logo{
+color:#21d9ff;
+font-weight:700;
+letter-spacing:4px;
+font-size:18px;
+flex:1;
+}
+
+button{
+border:1px solid #16405c;
+background:#071827;
+color:#d9f7ff;
+border-radius:12px;
+padding:11px 13px;
+font-size:14px;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+.gear{
+font-size:20px;
+}
+
+main{
+max-width:760px;
+margin:auto;
+padding:22px 15px 105px;
+}
+
+.orb{
+width:145px;
+height:145px;
+margin:5px auto 20px;
+border-radius:50%;
+background:
+radial-gradient(
+circle at 35% 30%,
+#8cf5ff,
+#14c7ec 55%,
+#08738f
+);
+box-shadow:0 0 45px #00d9ff66;
+}
+
+.status{
+text-align:center;
+letter-spacing:4px;
+color:#91aabb;
+margin-bottom:18px;
+font-size:14px;
+}
+
+.notice{
+background:#071827;
+border:1px solid #16405c;
+border-radius:12px;
+padding:12px;
+margin-bottom:15px;
+color:#ff8d8d;
+font-size:14px;
+line-height:1.5;
+}
+
+.chat{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.msg{
+max-width:90%;
+padding:14px 16px;
+border-radius:16px;
+line-height:1.45;
+white-space:pre-wrap;
+word-break:break-word;
+}
+
+.user{
+align-self:flex-end;
+background:#0d3655;
+}
+
+.bot{
+align-self:flex-start;
+background:#071827;
+border:1px solid #123c58;
+}
+
+.replay{
+font-size:13px;
+padding:7px 12px;
+margin-top:9px;
+}
+
+.del{
+font-size:13px;
+padding:7px 12px;
+margin-top:9px;
+margin-left:8px;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#0a2a5e;
+border-top:1px solid #12334a;
+padding:10px;
+display:flex;
+gap:8px;
+z-index:4;
+}
+
+.mic{
+width:46px;
+background:#16d3f5;
+color:#00141c;
+font-size:19px;
+padding:11px 0;
+}
+
+.input{
+flex:1;
+min-width:0;
+background:#071827;
+border:1px solid #16405c;
+border-radius:14px;
+color:white;
+padding:0 14px;
+font-size:16px;
+}
+
+.send{
+background:#16d3f5;
+color:#00141c;
+font-weight:bold;
+min-width:64px;
+padding:11px 10px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000b;
+z-index:10;
+padding:20px;
+overflow:auto;
+}
+
+.panel{
+max-width:600px;
+margin:40px auto;
+background:#061522;
+border:1px solid #1b5573;
+border-radius:16px;
+padding:18px;
+}
+
+.panel input{
+width:100%;
+padding:13px;
+border-radius:10px;
+border:1px solid #25506a;
+background:#020912;
+color:#fff;
+margin:8px 0 12px;
+}
+
+.small{
+font-size:12px;
+color:#8ca8b8;
+line-height:1.5;
+}
+
+.ok{
+background:#16d3f5;
+color:#00141c;
+font-weight:bold;
+}
+
+.close{
+float:right;
+}
+
+.wake-on{
+background:#16d3f5!important;
+color:#00141c!important;
+}
+
+hr{
+border:0;
+border-top:1px solid #163d55;
+margin:18px 0;
+}
+
+.contact{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:8px 0;
+border-bottom:1px solid #163d55;
+}
+
+.contact button{
+padding:6px 10px;
+}
+
+</style>
+
+
+<style>
+
+/* ===== LIGHT CHAT THEME (Claude-style) ===== */
+
+body{
+background:#faf9f5;
+color:#1f1e1d;
+}
+
+header{
+height:64px;
+background:#faf9f5;
+border-bottom:1px solid #eceae2;
+}
+
+.logo{
+color:#1f1e1d;
+letter-spacing:5px;
+font-size:17px;
+text-shadow:none;
+}
+
+button{
+background:#f0eee6;
+border:1px solid #e5e2d8;
+color:#1f1e1d;
+}
+
+header button{
+background:transparent;
+}
+
+.wake-on{
+background:#1f1e1d!important;
+color:#fff!important;
+border-color:#1f1e1d!important;
+}
+
+main{
+padding-bottom:190px;
+}
+
+.orb{
+width:72px;
+height:72px;
+margin:6px auto 12px;
+border-radius:50%;
+border:none;
+background:radial-gradient(circle at 35% 30%,#ffffff,#8fd8ff 40%,#2a6df4 100%);
+box-shadow:0 4px 22px #2a6df455;
+animation:orbPulse 3s ease-in-out infinite;
+}
+
+@keyframes orbPulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.07);}
+}
+
+.status{
+color:#8a867c;
+letter-spacing:3px;
+font-size:12px;
+margin-bottom:16px;
+}
+
+.notice{
+background:#f0eee6;
+border:1px solid #e5e2d8;
+color:#6b675d;
+}
+
+.chat{
+gap:16px;
+}
+
+.msg{
+max-width:92%;
+}
+
+.user{
+background:#efede4;
+color:#1f1e1d;
+border-radius:20px;
+padding:12px 16px;
+}
+
+.bot{
+background:transparent;
+border:none;
+color:#1f1e1d;
+padding:4px 2px;
+max-width:100%;
+}
+
+.replay,.del{
+background:transparent;
+border:1px solid #e5e2d8;
+color:#555;
+}
+
+/* BOTTOM COMPOSER */
+
+.bottom{
+display:block;
+padding:8px 12px 12px;
+background:linear-gradient(rgba(250,249,245,0),#faf9f5 30%);
+border:none;
+}
+
+.composer{
+position:relative;
+max-width:760px;
+margin:auto;
+background:#ffffff;
+border:1px solid #e5e2d8;
+border-radius:26px;
+padding:8px 12px 8px;
+box-shadow:0 2px 14px rgba(0,0,0,.08);
+}
+
+.input{
+display:block;
+width:100%;
+height:44px;
+border:none;
+background:transparent;
+color:#1f1e1d;
+font-size:16px;
+padding:0 6px;
+outline:none;
+}
+
+.comp-row{
+display:flex;
+align-items:center;
+gap:8px;
+margin-top:2px;
+}
+
+.spacer{
+flex:1;
+}
+
+.cbtn{
+width:40px;
+height:40px;
+border-radius:50%;
+padding:0;
+font-size:20px;
+line-height:1;
+background:#f0eee6;
+border:none;
+color:#1f1e1d;
+}
+
+.sendb{
+background:#1f1e1d;
+color:#ffffff;
+font-weight:bold;
+}
+
+.plusmenu{
+display:none;
+position:absolute;
+left:8px;
+bottom:64px;
+flex-direction:column;
+gap:2px;
+background:#ffffff;
+border:1px solid #e5e2d8;
+border-radius:16px;
+padding:6px;
+box-shadow:0 4px 18px rgba(0,0,0,.15);
+}
+
+.plusmenu button{
+background:transparent;
+border:none;
+text-align:left;
+padding:10px 14px;
+font-size:15px;
+white-space:nowrap;
+}
+
+/* SETTINGS */
+
+.modal{
+background:rgba(0,0,0,.35);
+}
+
+.panel{
+background:#ffffff;
+border:1px solid #e5e2d8;
+color:#1f1e1d;
+}
+
+.panel input{
+background:#faf9f5;
+border:1px solid #e5e2d8;
+color:#1f1e1d;
+}
+
+.ok{
+background:#1f1e1d;
+color:#ffffff;
+border:none;
+}
+
+.small{
+color:#6b675d;
+}
+
+hr{
+border-top:1px solid #eceae2;
+}
+
+.contact{
+border-bottom:1px solid #eceae2;
+}
+
+
+header{display:flex;align-items:center;gap:6px;padding:0 10px;overflow:hidden;}
+header button{padding:6px 10px;font-size:14px;height:40px;}
+.logo{font-size:15px;letter-spacing:3px;white-space:nowrap;margin-right:auto;}
+.bot{display:block;line-height:1.6;}
+.bot button,.user button{margin-top:6px;margin-right:6px;padding:4px 10px;font-size:13px;}
+.user{display:block;}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+J.A.R.V.I.S
+</div>
+
+<button
+id="wakeBtn"
+onclick="toggleWakeWord()">
+🟢 Wake
+</button>
+
+<button onclick="replayLast()">
+↻
+</button>
+
+<button onclick="stopSpeak()">
+■
+</button>
+
+<button
+class="gear"
+onclick="openSettings()">
+⚙
+</button>
+
+</header>
+
+<main>
+
+<div class="orb"></div>
+
+<div id="status" class="status">
+STANDING BY
+</div>
+
+<div id="notice" class="notice">
+
+🎙️ Mic दबाकर Chrome में Microphone → Allow करें।<br>
+
+🤖 AI के लिए Settings ⚙ में Gemini API key डालें।<br>
+
+🟢 Wake दबाकर “Hey JARVIS” या “हे जार्विस” बोलें।<br>
+
+🌦️ Weather:
+“Ballia weather” बोलें।<br>
+
+🧮 Calculator:
+“52 plus 24 minus 2” बोलें।<br>
+
+➕ दबाकर कैमरे से फोटो खींचें या गैलरी से फोटो चुनें।
+
+</div>
+
+<div id="chat" class="chat"></div>
+
+</main>
+
+<div class="bottom">
+
+<div class="composer">
+
+<div id="plusMenu" class="plusmenu">
+
+<button onclick="document.getElementById('cam').click();hidePlus()">
+📷 कैमरा
+</button>
+
+<button onclick="document.getElementById('gal').click();hidePlus()">
+🖼️ गैलरी
+</button>
+
+</div>
+
+<input
+id="input"
+class="input"
+placeholder="Jarvis से पूछिए..."
+onkeydown="if(event.key==='Enter')send()">
+
+<div class="comp-row">
+
+<button
+class="cbtn"
+onclick="togglePlus()">
++
+</button>
+
+<div class="spacer"></div>
+
+<button
+class="cbtn"
+onclick="startMic()">
+🎙️
+</button>
+
+<button
+class="cbtn sendb"
+onclick="send()">
+↑
+</button>
+
+</div>
+
+<input
+id="cam"
+type="file"
+accept="image/*"
+capture="environment"
+style="display:none"
+onchange="onPhoto(this)">
+
+<input
+id="gal"
+type="file"
+accept="image/*"
+style="display:none"
+onchange="onPhoto(this)">
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div id="modal" class="modal">
+
+<div class="panel">
+
+<button
+class="close"
+onclick="closeSettings()">
+✕
+</button>
+
+<h2>
+J.A.R.V.I.S Settings
+</h2>
+
+<label>
+Gemini API Key
+</label>
+
+<input
+id="key"
+type="password"
+placeholder="AIza...">
+
+<button
+class="ok"
+onclick="saveKey()">
+Save Key
+</button>
+
+<p class="small">
+
+Gemini API key आपके browser के local storage
+में रखी जाती है। इसे किसी के साथ share न करें।
+
+</p>
+
+<hr>
+
+<h3>
+WhatsApp Contacts
+</h3>
+
+<input
+id="cname"
+placeholder="नाम जैसे ansh">
+
+<input
+id="cnum"
+type="tel"
+placeholder="9876543210">
+
+<button
+class="ok"
+onclick="addContact()">
+Add Contact
+</button>
+
+<div id="clist"></div>
+
+<hr>
+
+<button
+onclick="clearHistory();closeSettings();setNotice('🗑 Chat history मिटा दी गई।')">
+
+🗑 Chat History मिटाएँ
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* =================================================
+   VARIABLES
+================================================= */
+
+const KEY = "jarvis_gemini_key";
+const CHAT_KEY = "jarvis_chat";
+const CONTACT_KEY = "jarvis_contacts";
+
+let LOG = [];
+let HIST = [];
+let lastReply = "";
+
+let recognition = null;
+let wakeRecognition = null;
+let wakeActive = false;
+let wakeRestartTimer = null;
+
+
+/* =================================================
+   GEMINI MODELS
+================================================= */
+
+const GEMINI_MODELS = [
+"gemini-2.5-flash",
+"gemini-2.5-flash-lite"
+];
+
+const GEMINI_URL =
+"https://generativelanguage.googleapis.com/v1beta/models";
+
+/* models auto-discovery: चालू model खुद ढूँढता है */
+let _liveModels=null;
+async function liveModels(key){
+if(_liveModels)return _liveModels;
+try{
+const r=await fetch(GEMINI_URL+"?pageSize=100&key="+encodeURIComponent(key));
+if(r.ok){
+const d=await r.json();
+const names=(d.models||[])
+.filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
+.map(m=>m.name.replace("models/",""))
+.filter(n=>/^gemini-[\d.]+-flash/.test(n)&&!/(image|tts|live|audio|thinking|exp|preview|embedding)/.test(n));
+names.sort((a,b)=>{
+const v=s=>parseFloat(s.match(/gemini-([\d.]+)/)[1]);
+const l=s=>/lite/.test(s)?1:0;
+return (l(a)-l(b))||(v(b)-v(a));
+});
+if(names.length){_liveModels=names.slice(0,4);return _liveModels;}
+}
+}catch(e){}
+return GEMINI_MODELS;
+}
+
+
+/* =================================================
+   APP ICON
+================================================= */
+
+(function(){
+
+try{
+
+const svg = `
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 512 512">
+
+<defs>
+
+<radialGradient id="g">
+
+<stop offset="0" stop-color="#8cf5ff"/>
+<stop offset=".55" stop-color="#14c7ec"/>
+<stop offset="1" stop-color="#06396b"/>
+
+</radialGradient>
+
+<filter id="glow">
+
+<feGaussianBlur
+stdDeviation="12"
+result="b"/>
+
+<feMerge>
+
+<feMergeNode in="b"/>
+<feMergeNode in="SourceGraphic"/>
+
+</feMerge>
+
+</filter>
+
+</defs>
+
+<rect
+width="512"
+height="512"
+rx="110"
+fill="#3a0a0e"/>
+
+<circle
+cx="256"
+cy="256"
+r="155"
+fill="url(#g)"
+filter="url(#glow)"/>
+
+<circle
+cx="256"
+cy="256"
+r="105"
+fill="none"
+stroke="#ffd54a"
+stroke-width="9"/>
+
+<path
+d="M180 260 Q256 185 332 260 Q256 335 180 260Z"
+fill="none"
+stroke="#ffffff"
+stroke-width="10"/>
+
+<circle
+cx="256"
+cy="260"
+r="24"
+fill="#ffffff"/>
+
+<path
+d="M145 145 L185 185
+M367 145 L327 185
+M145 367 L185 327
+M367 367 L327 327"
+stroke="#ffb300"
+stroke-width="12"
+stroke-linecap="round"/>
+
+</svg>
+`;
+
+const icon =
+"data:image/svg+xml;base64," +
+btoa(unescape(encodeURIComponent(svg)));
+
+const favicon =
+document.createElement("link");
+
+favicon.rel = "icon";
+favicon.type = "image/svg+xml";
+favicon.href = icon;
+
+document.head.appendChild(favicon);
+
+}catch(e){}
+
+})();
+
+
+/* =================================================
+   CHAT LOG DELETE
+================================================= */
+
+function dropLog(el, who){
+
+const t =
+el.firstChild &&
+el.firstChild.nodeValue;
+
+const i =
+LOG.findIndex(
+m => m.t === t && m.w === who
+);
+
+if(i > -1){
+
+LOG.splice(i,1);
+
+}
+
+}
+
+
+/* =================================================
+   ADD MESSAGE
+================================================= */
+
+function addMsg(
+text,
+who="bot",
+noSave=false
+){
+
+const d =
+document.createElement("div");
+
+d.className =
+"msg " + who;
+
+d.textContent = text;
+
+
+/* Replay button */
+
+if(who === "bot"){
+
+const replay =
+document.createElement("button");
+
+replay.className = "replay";
+
+replay.textContent = "🔊 Replay";
+
+replay.onclick = () => {
+
+speak(text);
+
+};
+
+d.appendChild(replay);
+
+}
+
+
+/* Edit button for user */
+
+if(
+who === "user" &&
+!text.startsWith("📷")
+){
+
+const ed =
+document.createElement("button");
+
+ed.className = "del";
+
+ed.textContent = "✏️";
+
+ed.onclick = () => {
+
+const nx =
+d.nextElementSibling;
+
+if(
+nx &&
+nx.classList.contains("bot")
+){
+
+dropLog(nx,"bot");
+
+nx.remove();
+
+}
+
+dropLog(d,"user");
+
+d.remove();
+
+saveChat();
+
+const inp =
+document.getElementById("input");
+
+inp.value = text;
+
+inp.focus();
+
+};
+
+d.appendChild(ed);
+
+}
+
+
+/* Delete button */
+
+const del =
+document.createElement("button");
+
+del.className = "del";
+
+del.textContent = "🗑";
+
+del.onclick = () => {
+
+dropLog(d,who);
+
+d.remove();
+
+saveChat();
+
+};
+
+d.appendChild(del);
+
+
+document
+.getElementById("chat")
+.appendChild(d);
+
+
+window.scrollTo(
+0,
+document.body.scrollHeight
+);
+
+
+if(!noSave){
+
+LOG.push({
+t:text,
+w:who
+});
+
+saveChat();
+
+}
+
+return d;
+
+}
+
+
+/* =================================================
+   SPEECH
+================================================= */
+
+function speak(text){
+
+if(
+typeof speechSynthesis === "undefined"
+)
+return;
+
+try{
+
+speechSynthesis.cancel();
+
+const u =
+new SpeechSynthesisUtterance(text);
+
+u.lang =
+/[\u0900-\u097F]/.test(text)
+?
+"hi-IN"
+:
+"en-IN";
+
+u.rate = 0.95;
+
+speechSynthesis.speak(u);
+
+}catch(e){}
+
+}
+
+
+function speakSir(text){
+
+const hindi =
+/[\u0900-\u097F]/.test(text);
+
+speak(
+(hindi ? "जी सर। " : "Yes sir. ") +
+text
+);
+
+}
+
+
+function togglePlus(){
+
+const m =
+document.getElementById("plusMenu");
+
+m.style.display =
+m.style.display === "flex"
+?
+"none"
+:
+"flex";
+
+}
+
+
+function hidePlus(){
+
+document.getElementById("plusMenu")
+.style.display = "none";
+
+}
+
+
+function stopSpeak(){
+
+try{
+
+speechSynthesis.cancel();
+
+}catch(e){}
+
+}
+
+
+function replayLast(){
+
+if(lastReply){
+
+speak(lastReply);
+
+}
+
+}
+
+
+/* =================================================
+   NOTICE
+================================================= */
+
+function setNotice(text){
+
+document.getElementById(
+"notice"
+).innerHTML = text;
+
+}
+
+
+/* =================================================
+   SETTINGS
+================================================= */
+
+function openSettings(){
+
+document.getElementById("key").value =
+localStorage.getItem(KEY) || "";
+
+renderContacts();
+
+document.getElementById("modal")
+.style.display = "block";
+
+}
+
+
+function closeSettings(){
+
+document.getElementById("modal")
+.style.display = "none";
+
+}
+
+
+function saveKey(){
+
+const key =
+document.getElementById("key")
+.value.trim();
+
+if(key){
+
+localStorage.setItem(KEY,key);
+
+}else{
+
+localStorage.removeItem(KEY);
+
+}
+
+closeSettings();
+
+setNotice(
+key
+?
+"✅ Gemini API key saved."
+:
+"ℹ️ Gemini API key हटाई गई।"
+);
+
+}
+
+
+/* =================================================
+   CHAT HISTORY
+================================================= */
+
+function saveChat(){
+
+try{
+
+localStorage.setItem(
+CHAT_KEY,
+JSON.stringify({
+
+log: LOG.slice(-60),
+hist: HIST.slice(-12)
+
+})
+);
+
+}catch(e){}
+
+}
+
+
+function loadChat(){
+
+try{
+
+const data =
+JSON.parse(
+localStorage.getItem(CHAT_KEY)
+|| "null"
+);
+
+if(
+data &&
+Array.isArray(data.log)
+){
+
+LOG = data.log;
+
+HIST =
+Array.isArray(data.hist)
+?
+data.hist
+:
+[];
+
+LOG.forEach(item => {
+
+addMsg(
+item.t,
+item.w,
+true
+);
+
+});
+
+return true;
+
+}
+
+}catch(e){}
+
+return false;
+
+}
+
+
+function clearHistory(){
+
+LOG = [];
+HIST = [];
+lastReply = "";
+
+try{
+
+localStorage.removeItem(CHAT_KEY);
+
+}catch(e){}
+
+document.getElementById(
+"chat"
+).innerHTML = "";
+
+}
+
+
+/* =================================================
+   WHATSAPP CONTACTS
+================================================= */
+
+function getContacts(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(CONTACT_KEY)
+|| "{}"
+);
+
+}catch(e){
+
+return {};
+
+}
+
+}
+
+
+function saveContacts(c){
+
+try{
+
+localStorage.setItem(
+CONTACT_KEY,
+JSON.stringify(c)
+);
+
+}catch(e){}
+
+}
+
+
+function renderContacts(){
+
+const list =
+document.getElementById("clist");
+
+if(!list)
+return;
+
+list.innerHTML = "";
+
+const contacts =
+getContacts();
+
+Object.keys(contacts)
+.forEach(name => {
+
+const div =
+document.createElement("div");
+
+div.className = "contact";
+
+const span =
+document.createElement("span");
+
+span.className = "small";
+
+span.textContent =
+name + " — " + contacts[name];
+
+const btn =
+document.createElement("button");
+
+btn.textContent = "🗑";
+
+btn.onclick = () => {
+
+const c = getContacts();
+
+delete c[name];
+
+saveContacts(c);
+
+renderContacts();
+
+};
+
+div.appendChild(span);
+div.appendChild(btn);
+
+list.appendChild(div);
+
+});
+
+}
+
+
+function addContact(){
+
+const name =
+document.getElementById("cname")
+.value
+.trim()
+.toLowerCase();
+
+let number =
+document.getElementById("cnum")
+.value
+.replace(/\D/g,"");
+
+if(number.length === 10){
+
+number = "91" + number;
+
+}
+
+if(
+!name ||
+number.length < 11
+){
+
+setNotice(
+"⚠️ सही नाम और मोबाइल नंबर डालें।"
+);
+
+return;
+
+}
+
+const contacts =
+getContacts();
+
+contacts[name] = number;
+
+saveContacts(contacts);
+
+document.getElementById("cname")
+.value = "";
+
+document.getElementById("cnum")
+.value = "";
+
+renderContacts();
+
+setNotice(
+"✅ WhatsApp contact सेव हो गया।"
+);
+
+}
+
+
+/* =================================================
+   CALCULATOR
+================================================= */
+
+function calculator(q){
+
+let s =
+q.toLowerCase();
+
+s =
+s.replace(/×/g,"*")
+.replace(/÷/g,"/");
+
+s =
+s.replace(
+/plus|प्लस|जोड़ो|जोड़|जमा/g,
+"+"
+);
+
+s =
+s.replace(
+/minus|माइनस|घटाओ|घटा/g,
+"-"
+);
+
+s =
+s.replace(
+/times|multiply|गुणा|गुना|into/g,
+"*"
+);
+
+s =
+s.replace(
+/divide|divided by|डिवाइड|भाग|बटा/g,
+"/"
+);
+
+s =
+s.replace(
+/calculate|calculator|calc|solve|what is|kitna|kitne|kya|batao|बताओ|बताइए|कितना|कितने|क्या|है|होगा|उत्तर/g,
+" "
+);
+
+s =
+s.replace(/\s+/g,"");
+
+if(
+!/^[0-9+\-*/().]+$/.test(s)
+)
+return null;
+
+if(
+!/[+\-*/]/.test(s)
+)
+return null;
+
+try{
+
+const result =
+Function(
+'"use strict";return ('+
+s+
+')'
+)();
+
+if(!isFinite(result)){
+
+return "उत्तर नहीं निकाला जा सकता।";
+
+}
+
+return "उत्तर: " + result;
+
+}catch(e){
+
+return null;
+
+}
+
+}
+
+/* =================================================
+   WEATHER
+================================================= */
+
+function cleanWeatherPlace(q){
+
+let s =
+q.toLowerCase();
+
+s =
+s.replace(
+/weather|मौसम|वेदर|बताओ|बताइए|बताइये|बता|बताइ|please|प्लीज/g,
+" "
+);
+
+s =
+s.replace(
+/\b(का|के|की|में|मे|पर|आज|अभी|यहाँ|यहां)\b/g,
+" "
+);
+
+return s
+.replace(/\s+/g," ")
+.trim();
+
+}
+
+
+async function weather(q){
+
+const place =
+cleanWeatherPlace(q);
+
+if(!place){
+
+return "🌦️ किस जगह का मौसम चाहिए? उदाहरण: Ballia weather";
+
+}
+
+setNotice(
+"🌍 " +
+place +
+" की location खोज रहा हूँ..."
+);
+
+try{
+
+let url =
+"https://geocoding-api.open-meteo.com/v1/search?name=" +
+encodeURIComponent(place) +
+"&count=5&language=en&format=json";
+
+let response =
+await fetch(url);
+
+let data =
+await response.json();
+
+if(
+!data.results ||
+!data.results.length
+){
+
+const words =
+place.split(" ");
+
+if(words.length > 2){
+
+const shorter =
+words.slice(0,2).join(" ");
+
+url =
+"https://geocoding-api.open-meteo.com/v1/search?name=" +
+encodeURIComponent(shorter) +
+"&count=5&language=en&format=json";
+
+response =
+await fetch(url);
+
+data =
+await response.json();
+
+}
+
+}
+
+if(
+!data.results ||
+!data.results.length
+){
+
+return (
+'❌ "' +
+place +
+'" की location नहीं मिली।\n\n' +
+"शहर या गाँव का नाम थोड़ा साफ़ लिखें।"
+);
+
+}
+
+const location =
+data.results[0];
+
+const weatherUrl =
+"https://api.open-meteo.com/v1/forecast" +
+"?latitude=" + location.latitude +
+"&longitude=" + location.longitude +
+"&current=temperature_2m" +
+",relative_humidity_2m" +
+",apparent_temperature" +
+",weather_code" +
+",wind_speed_10m" +
+"&timezone=auto";
+
+const weatherResponse =
+await fetch(weatherUrl);
+
+const weatherData =
+await weatherResponse.json();
+
+const c =
+weatherData.current;
+
+const code =
+Number(c.weather_code);
+
+let condition = "बादल";
+
+if(code === 0){
+
+condition = "साफ आसमान";
+
+}else if(code <= 3){
+
+condition = "आंशिक बादल";
+
+}else if(code <= 48){
+
+condition = "कोहरा";
+
+}else if(code <= 67){
+
+condition = "बारिश";
+
+}else if(code <= 77){
+
+condition = "बर्फबारी";
+
+}else if(code <= 82){
+
+condition = "बारिश की बौछार";
+
+}else if(code >= 95){
+
+condition = "गरज के साथ बारिश";
+
+}
+
+return (
+"🌦️ " +
+location.name +
+(location.country
+? ", " + location.country
+: "") +
+" का अभी मौसम:\n\n" +
+
+"🌡️ तापमान: " +
+c.temperature_2m +
+"°C\n" +
+
+"💧 नमी: " +
+c.relative_humidity_2m +
+"%\n" +
+
+"🌬️ हवा: " +
+c.wind_speed_10m +
+" km/h\n" +
+
+"☁️ स्थिति: " +
+condition
+);
+
+}catch(error){
+
+return (
+"⚠️ Weather service से जानकारी नहीं मिल पाई।\n" +
+"Internet connection check करें।"
+);
+
+}
+
+}
+
+
+/* =================================================
+   GEMINI
+================================================= */
+
+function isRetryable(status){
+
+return (
+status === 429 ||
+status === 500 ||
+status === 502 ||
+status === 503 ||
+status === 504
+);
+
+}
+
+
+function sleep(ms){
+
+return new Promise(
+resolve => setTimeout(resolve,ms)
+);
+
+}
+
+
+async function callGemini(
+model,
+key,
+question
+){
+
+const response =
+await fetch(
+GEMINI_URL +
+"/" +
+model +
+":generateContent?key=" +
+encodeURIComponent(key),
+
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+systemInstruction:{
+
+parts:[
+
+{
+
+text:
+"You are JARVIS, Tony Stark's calm, polite and slightly witty AI butler, running on the user's phone. Address the user as sir when it sounds natural. Answer in the same language as the user. Keep answers short, clear and helpful. Do not claim that you performed phone actions unless the webpage actually performed them."
+
+}
+
+]
+
+},
+
+contents:[
+
+{
+
+role:"user",
+
+parts:[
+
+{
+text:question
+}
+
+]
+
+}
+
+]
+
+})
+
+}
+
+);
+
+
+if(!response.ok){
+
+let message = "";
+
+try{
+
+const error =
+await response.json();
+
+message =
+error.error?.message ||
+"";
+
+}catch(e){}
+
+const err =
+new Error(
+"HTTP " +
+response.status +
+(
+message
+?
+" - " + message
+:
+""
+)
+);
+
+err.status =
+response.status;
+
+throw err;
+
+}
+
+const data =
+await response.json();
+
+const text =
+data
+.candidates?.[0]
+?.content
+?.parts
+?.map(p => p.text || "")
+.join("");
+
+if(!text){
+
+const err =
+new Error("EMPTY_REPLY");
+
+err.status = 200;
+
+throw err;
+
+}
+
+return text.trim();
+
+}
+
+
+/* =================================================
+   GEMINI FALLBACK
+================================================= */
+
+async function askGemini(
+question,
+key
+){
+
+let lastError = null;
+
+const MODELS = await liveModels(key);
+
+for(
+let i=0;
+i<MODELS.length;
+i++
+){
+
+const model =
+MODELS[i];
+
+for(
+let attempt=1;
+attempt<=3;
+attempt++
+){
+
+try{
+
+setNotice(
+"🤖 " +
+model +
+" से जवाब लिया जा रहा है..."
+);
+
+const answer =
+await callGemini(
+model,
+key,
+question
+);
+
+HIST.push(
+
+{
+role:"user",
+parts:[
+{
+text:question
+}
+]
+},
+
+{
+role:"model",
+parts:[
+{
+text:answer
+}
+]
+}
+
+);
+
+if(HIST.length > 12){
+
+HIST =
+HIST.slice(-12);
+
+}
+
+saveChat();
+
+return answer;
+
+}catch(error){
+
+lastError = error;
+
+if(
+error.status === 401 ||
+error.status === 403
+){
+
+throw new Error(
+"API_KEY_ERROR"
+);
+
+}
+
+if(
+!isRetryable(error.status)
+){
+
+break;
+
+}
+
+if(attempt < 3){
+
+setNotice(
+"⏳ Gemini busy है। Retry " +
+(attempt+1) +
+"/3..."
+);
+
+await sleep(
+1500 * attempt
+);
+
+}
+
+}
+
+}
+
+}
+
+throw new Error(
+"GEMINI_FAILED: " +
+(
+lastError
+?
+lastError.message
+:
+"Unknown error"
+)
+);
+
+}
+
+
+/* =================================================
+   AI
+================================================= */
+
+async function askAI(q){
+
+const key =
+localStorage.getItem(KEY);
+
+if(!key){
+
+return (
+"🤖 AI के लिए Settings ⚙ में Gemini API key डालें।"
+);
+
+}
+
+return askGemini(q,key);
+
+}
+
+
+/* =================================================
+   BASIC COMMANDS
+================================================= */
+
+function setAlarm(lower){
+ if(!/(alarm|अलार्म|alaram)/.test(lower))return null;
+ let m=lower.match(/(\d{1,2})\s*[:.]\s*(\d{2})/);
+ let h,mi;
+ if(m){h=+m[1];mi=+m[2];}
+ else{
+  m=lower.match(/(\d{1,2})\s*(baje|bje|बजे|am|pm|a\.m|p\.m)?/);
+  if(!m)return "किस समय का अलार्म लगाऊँ, sir? जैसे: 6:15 alarm set kar do";
+  h=+m[1];mi=0;
+ }
+ if(h>23||mi>59)return "समय समझ नहीं आया, sir। जैसे बोलिए: 6:15 alarm set kar do";
+ const pm=/(pm|p\.m|शाम|रात|दोपहर|shaam|raat|dopahar)/.test(lower);
+ const am=/(am|a\.m|सुबह|subah)/.test(lower);
+ if(pm&&h<12)h+=12;
+ if(am&&h===12)h=0;
+ const u="intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR="+h+";i.android.intent.extra.alarm.MINUTES="+mi+";S.android.intent.extra.alarm.MESSAGE=JARVIS;end";
+ const hh=String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");
+ setTimeout(()=>{
+  const d=document.getElementById("chat").lastElementChild;
+  if(d){
+   const mk=(txt,href)=>{
+    const a=document.createElement("a");
+    a.className="replay";
+    a.href=href;
+    a.textContent=txt;
+    a.style.cssText="display:inline-block;text-decoration:none;margin:6px 6px 0 0;padding:6px 12px;border-radius:18px;font-size:14px;color:#1f1e1d";
+    d.appendChild(a);
+   };
+   mk("⏰ "+hh+" का अलार्म लगाएँ",u);
+   mk("🕒 Clock खोलें","intent:#Intent;action=android.intent.action.SHOW_ALARMS;end");
+  }
+ },600);
+ return "⏰ "+hh+" का अलार्म तैयार है, sir। नीचे \"अलार्म लगाएँ\" बटन दबाइए, फिर Clock में Save/✓ दबा दीजिए।";
+}
+
+
+function openApp(lower){
+ const apps=[
+  {n:"WhatsApp",k:["whatsapp","व्हाट्सएप","व्हाट्सऐप","वाट्सएप"],u:"intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent("https://wa.me/")+";end"},
+  {n:"YouTube",k:["youtube","यूट्यूब","यू ट्यूब"],u:"https://www.youtube.com/"},
+  {n:"Google Maps",k:["maps","मैप"],u:"https://www.google.com/maps"},
+  {n:"ChatGPT",k:["chatgpt","चैटजीपीटी"],u:"https://chatgpt.com/"},
+  {n:"Claude",k:["claude","क्लाउड"],u:"https://claude.ai/"}
+ ];
+ if(!/(open|ओपन|खोल|चालू|start|launch)/.test(lower))return null;
+ const a=apps.find(x=>x.k.some(w=>lower.includes(w)));
+ if(!a)return null;
+ setTimeout(()=>{
+  const d=document.getElementById("chat").lastElementChild;
+  if(d){
+   const b=document.createElement("a");
+   b.className="replay";
+   b.href=a.u;
+   b.textContent="▶ "+a.n+" खोलें";
+   b.style.cssText="display:inline-block;text-decoration:none;margin:6px 6px 0 0;padding:6px 12px;border-radius:18px;font-size:14px;color:#1f1e1d";
+   d.appendChild(b);
+  }
+ },600);
+ return a.n+" खोल रहा हूँ…";
+}
+
+
+async function basic(q){
+
+const lower =
+q.toLowerCase().trim();
+
+
+/* Greeting */
+
+if(
+/^(hi|hello|hey|namaste|नमस्ते)(\s|!|,|\.|$)/
+.test(lower)
+){
+
+return (
+"At your service, sir. मैं JARVIS हूँ। बताइए, मैं क्या करूँ?"
+);
+
+}
+
+
+/* Time */
+
+if(
+/(^|\s)(time|समय|टाइम)(\s|$)/
+.test(lower)
+){
+
+return (
+"अभी समय " +
+new Date().toLocaleTimeString(
+"hi-IN",
+{
+hour:"2-digit",
+minute:"2-digit"
+}
+) +
+" है।"
+);
+
+}
+
+
+/* Date */
+
+if(
+/(^|\s)(date|तारीख|today|आज)(\s|$)/
+.test(lower)
+){
+
+return (
+"आज " +
+new Date().toLocaleDateString(
+"hi-IN",
+{
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+}
+) +
+" है।"
+);
+
+}
+
+
+/* Open app */
+
+const al=setAlarm(lower);
+
+if(al)return al;
+
+const app=openApp(lower);
+
+if(app)return app;
+
+
+/* Weather */
+
+if(
+/weather|मौसम|वेदर/
+.test(lower)
+){
+
+return await weather(q);
+
+}
+
+
+/* Calculator */
+
+const calc =
+calculator(q);
+
+if(calc)
+return calc;
+
+
+/* Identity */
+
+if(
+lower.includes("who are you") ||
+lower.includes("तुम कौन हो") ||
+lower.includes("आप कौन हो")
+){
+
+return (
+"मैं JARVIS हूँ, आपका browser-based AI assistant।"
+);
+
+}
+
+return null;
+
+}
+
+
+/* =================================================
+   SEND
+================================================= */
+
+async function send(){
+
+const input =
+document.getElementById("input");
+
+const question =
+input.value.trim();
+
+if(!question)
+return;
+
+addMsg(
+question,
+"user"
+);
+
+input.value = "";
+
+document.getElementById("status")
+.textContent = "THINKING";
+
+try{
+
+let answer =
+await basic(question);
+
+if(answer === null){
+
+answer =
+await askAI(question);
+
+}
+
+lastReply = answer;
+
+addMsg(
+answer,
+"bot"
+);
+
+speakSir(answer);
+
+}catch(error){
+
+let message = "";
+
+if(
+error.message === "API_KEY_ERROR"
+){
+
+message =
+"❌ Gemini API key गलत है या permission नहीं है.\n\n" +
+"Settings ⚙ में API key दोबारा डालें।";
+
+}else if(
+error.message &&
+error.message.includes("404")
+){
+
+message =
+"❌ Gemini model उपलब्ध नहीं है। बाद में फिर कोशिश करें।";
+
+}else if(
+error.message &&
+error.message.includes("429")
+){
+
+message =
+"⚠️ Gemini request limit अभी पूरी हो गई है। थोड़ी देर बाद फिर कोशिश करें।";
+
+}else{
+
+message =
+"⚠️ AI से जवाब नहीं मिला.\n\n" +
+(
+error.message ||
+"Unknown error"
+);
+
+}
+
+lastReply = message;
+
+addMsg(
+message,
+"bot"
+);
+
+}
+
+document.getElementById("status")
+.textContent = "STANDING BY";
+
+}
+
+
+/* =================================================
+   MICROPHONE
+================================================= */
+
+function startMic(){
+
+if(
+!(
+"webkitSpeechRecognition" in window ||
+"SpeechRecognition" in window
+)
+){
+
+addMsg(
+"इस Chrome में Speech Recognition उपलब्ध नहीं है। Type करके Send दबाएँ।",
+"bot"
+);
+
+return;
+
+}
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+recognition =
+new SpeechRecognition();
+
+recognition.lang = "hi-IN";
+recognition.interimResults = false;
+recognition.continuous = false;
+
+recognition.onstart = () => {
+
+document.getElementById("status")
+.textContent = "LISTENING...";
+
+setNotice(
+"🎙️ बोलिए... JARVIS सुन रहा है।"
+);
+
+};
+
+recognition.onresult = e => {
+
+const text =
+e.results[0][0].transcript;
+
+document.getElementById("input")
+.value = text;
+
+send();
+
+};
+
+recognition.onerror = e => {
+setNotice(
+"🎙️ Mic error: " +
+e.error +
+"<br>Chrome में Microphone → Allow करें।"
+);
+
+document.getElementById("status")
+.textContent = "STANDING BY";
+
+};
+
+recognition.onend = () => {
+
+document.getElementById("status")
+.textContent = "STANDING BY";
+
+};
+
+try{
+
+recognition.start();
+
+}catch(e){}
+
+}
+
+
+/* =================================================
+   WAKE WORD
+================================================= */
+
+function normalizeWakeText(text){
+
+return text
+.toLowerCase()
+.replace(/[.,!?।]/g," ")
+.replace(/\s+/g," ")
+.trim();
+
+}
+
+
+function toggleWakeWord(){
+
+if(wakeActive){
+
+stopWakeWord();
+
+}else{
+
+startWakeWord();
+
+}
+
+}
+
+
+function startWakeWord(){
+
+if(
+!(
+"webkitSpeechRecognition" in window ||
+"SpeechRecognition" in window
+)
+){
+
+addMsg(
+"इस Chrome में Wake Word Speech Recognition उपलब्ध नहीं है।",
+"bot"
+);
+
+return;
+
+}
+
+if(wakeActive)
+return;
+
+const R =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+wakeRecognition =
+new R();
+
+wakeRecognition.lang = "hi-IN";
+wakeRecognition.continuous = true;
+wakeRecognition.interimResults = false;
+
+wakeActive = true;
+
+const button =
+document.getElementById("wakeBtn");
+
+button.textContent = "🔴 Wake ON";
+
+button.classList.add("wake-on");
+
+setNotice(
+"🟢 Wake Word चालू है। “Hey JARVIS” या “हे जार्विस” बोलिए।"
+);
+
+document.getElementById("status")
+.textContent =
+"WAITING FOR WAKE WORD";
+
+
+wakeRecognition.onresult = e => {
+
+for(
+let i=e.resultIndex;
+i<e.results.length;
+i++
+){
+
+if(!e.results[i].isFinal)
+continue;
+
+const text =
+e.results[i][0].transcript;
+
+const q =
+normalizeWakeText(text);
+
+const words = [
+"hey jarvis",
+"हे जार्विस",
+"हे जारविस",
+"jarvis",
+"जार्विस"
+];
+
+let found = false;
+
+for(const word of words){
+
+if(q.includes(word)){
+
+found = true;
+break;
+
+}
+
+}
+
+if(!found)
+continue;
+
+let command = q;
+
+words.forEach(word => {
+
+command =
+command
+.split(word)
+.join(" ");
+
+});
+
+command =
+command.trim();
+
+if(command){
+
+document.getElementById("input")
+.value = command;
+
+setTimeout(() => {
+
+if(wakeActive)
+send();
+
+},300);
+
+}else{
+
+speak("जी सर, बोलिए");
+
+setNotice(
+"🎙️ जी सर, बोलिए... JARVIS सुन रहा है।"
+);
+
+}
+
+}
+
+};
+
+
+wakeRecognition.onerror = e => {
+
+if(!wakeActive)
+return;
+
+if(
+e.error === "not-allowed"
+){
+
+setNotice(
+"⚠️ Microphone permission Allow करें।"
+);
+
+stopWakeWord();
+
+return;
+
+}
+
+if(
+e.error !== "aborted"
+){
+
+restartWakeWord();
+
+}
+
+};
+
+
+wakeRecognition.onend = () => {
+
+if(wakeActive){
+
+restartWakeWord();
+
+}
+
+};
+
+try{
+
+wakeRecognition.start();
+
+}catch(e){
+
+restartWakeWord();
+
+}
+
+}
+
+
+function restartWakeWord(){
+
+if(!wakeActive)
+return;
+
+clearTimeout(
+wakeRestartTimer
+);
+
+wakeRestartTimer =
+setTimeout(() => {
+
+if(!wakeActive)
+return;
+
+try{
+
+wakeRecognition.start();
+
+}catch(e){
+
+restartWakeWord();
+
+}
+
+},1000);
+
+}
+
+
+function stopWakeWord(){
+
+wakeActive = false;
+
+clearTimeout(
+wakeRestartTimer
+);
+
+if(wakeRecognition){
+
+try{
+
+wakeRecognition.onend = null;
+wakeRecognition.onerror = null;
+wakeRecognition.stop();
+
+}catch(e){}
+
+}
+
+wakeRecognition = null;
+
+
+/* FIXED:
+   const button =
+   document.getElementById("wakeBtn");
+*/
+
+const button =
+document.getElementById("wakeBtn");
+
+button.textContent = "🟢 Wake";
+
+button.classList.remove("wake-on");
+
+document.getElementById("status")
+.textContent = "STANDING BY";
+
+setNotice(
+"🎙️ Wake Word बंद है।"
+);
+
+}
+
+
+/* =================================================
+   CAMERA / PHOTO
+================================================= */
+
+function onPhoto(input){
+
+const file =
+input.files &&
+input.files[0];
+
+input.value = "";
+
+if(!file)
+return;
+
+const question =
+document.getElementById("input")
+.value.trim()
+||
+"इस फोटो में क्या है?";
+
+const photoMsg =
+addMsg(
+"📷 " + question,
+"user"
+);
+
+try{
+
+const pic =
+document.createElement("img");
+
+pic.src =
+URL.createObjectURL(file);
+
+pic.style.cssText =
+"display:block;max-width:100%;max-height:220px;border-radius:12px;margin-top:8px;";
+
+photoMsg.insertBefore(
+pic,
+photoMsg.querySelector("button")
+);
+
+}catch(e){}
+
+const key =
+localStorage.getItem(KEY);
+
+if(!key){
+
+addMsg(
+"📷 फोटो analyze करने के लिए Settings ⚙ में Gemini API key डालें।",
+"bot"
+);
+
+return;
+
+}
+
+const reader =
+new FileReader();
+
+reader.onload =
+async function(){
+
+try{
+
+const base64 =
+reader.result
+.split(",")[1];
+
+const response =
+await fetch(
+
+GEMINI_URL +
+"/" + (await liveModels(key))[0] + ":generateContent?key=" +
+encodeURIComponent(key),
+
+{
+
+method:"POST",
+
+/* FIXED:
+   पहले यहाँ n"Content-Type" था
+*/
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+contents:[
+
+{
+
+role:"user",
+
+parts:[
+
+{
+text:question
+},
+
+{
+
+inlineData:{
+
+mimeType:
+file.type,
+
+data:
+base64
+
+}
+
+}
+
+]
+
+}
+
+]
+
+})
+
+}
+
+);
+
+
+if(!response.ok){
+
+throw new Error(
+"PHOTO_HTTP_" +
+response.status
+);
+
+}
+
+const data =
+await response.json();
+
+const answer =
+data
+.candidates?.[0]
+?.content
+?.parts
+?.map(p => p.text || "")
+.join("");
+
+if(!answer){
+
+throw new Error(
+"EMPTY_REPLY"
+);
+
+}
+
+lastReply = answer;
+
+addMsg(
+answer,
+"bot"
+);
+
+speakSir(answer);
+
+}catch(error){
+
+addMsg(
+
+"⚠️ फोटो analyze नहीं हो पाई। Gemini API key और internet connection check करें।",
+
+"bot"
+
+);
+
+}
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+/* =================================================
+   START APP
+================================================= */
+
+if(!loadChat()){
+
+addMsg(
+"At your service, sir. मैं JARVIS हूँ। बताइए, मैं क्या करूँ?",
+"bot",
+true
+);
+
+}
+
+
+if("serviceWorker" in navigator){
+window.addEventListener("load",function(){
+navigator.serviceWorker.register("sw.js").catch(function(){});
+});
+}
+</script>
+
+</body>
+</html>
